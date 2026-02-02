@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> Web Layout </title>
+<link rel="icon" href="jay.jpg" type="image/x-icon">
+
+<style>
+/* ===== NEW THEME (Blue / Slate / Light) ===== */
+:root{
+    --bg: #f6f8fc;
+    --panel: #ffffff;
+    --panel-2: #eef2ff;
+    --border: #d7deea;
+
+    --primary: #1d4ed8;     /* blue */
+    --primary-2: #0ea5e9;   /* sky */
+    --text: #0f172a;        /* slate-900 */
+    --muted: #475569;       /* slate-600 */
+
+    --nav: #0b1220;         /* deep slate */
+    --navHover: #111c33;
+    --accent: #2563eb;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container { display: flex; width: 100%; }
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: var(--panel);
+    min-height: 300px;
+    text-align: center;
+    border-left: 1px solid var(--border);
+}
+
+.sidebar {
+    width: 30%;
+    background: var(--panel-2);
+    padding: 20px;
+}
+
+.sidebar ul { list-style-type: none; padding: 0; margin: 0; }
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--text);
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--nav);
+    border-bottom: 1px solid #0f1a33;
+}
+
+ul.nav li a {
+    display: block;
+    color: #e5e7eb;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+ul.nav li a:hover {
+    background-color: var(--navHover);
+    color: #ffffff;
+}
+
+header {
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    padding: 14px 10px;
+    text-align: center;
+    color: #ffffff;
+}
+
+header h2 { margin: 0; font-size: 34px; }
+header h3 { margin: 6px 0 0 0; font-size: 16px; font-weight: 600; opacity: 0.95; }
+
+footer {
+    background-color: var(--nav);
+    padding: 10px;
+    text-align: center;
+    color: #e5e7eb;
+    border-top: 1px solid #0f1a33;
+}
+
+#mission, #core-values{
+    background-color: #f1f5ff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+#mission { color: #b91c1c; font-family: 'Curlz MT', cursive; }
+#vision { color: #b91c1c; }
+#vision p { color: #0ea5e9; font-size: 1.1em; }
+
+#core-values { color: #15803d; text-align: center; }
+#core-values p { font-weight: bold; }
+
+hr { border: 1px solid var(--border); margin: 1em 0; }
+
+.name { color: var(--accent); margin: 10px 0; }
+
+/* Active link style */
+a.active {
+    background: rgba(37, 99, 235, 0.16) !important;
+    color: var(--text) !important;
+}
+
+/* Make images look nicer */
+img{ border-radius: 14px; border: 1px solid var(--border); }
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3>Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+    <li><a id="nav-home" onclick="loadPage('home'); setActiveTop('nav-home')"> Home </a></li>
+    <li><a id="nav-q1" onclick="loadPage('q1'); setActiveTop('nav-q1')"> First Quarter </a></li>
+    <li><a id="nav-q2" onclick="loadPage('q2'); setActiveTop('nav-q2')"> Second Quarter </a></li>
+    <li><a id="nav-about" onclick="loadPage('about'); setActiveTop('nav-about')"> About </a></li>
+</ul>
+
+<section>
+<div class="container">
+
+    <nav class="sidebar">
+        <ul>
+            <li><a id="side-home" onclick="loadSidebar('home'); setActiveSide('side-home')"> School Profile </a></li>
+            <li><a id="side-shs" onclick="loadSidebar('shs'); setActiveSide('side-shs')"> SHS </a></li>
+            <li><a id="side-jhs" onclick="loadSidebar('jhs'); setActiveSide('side-jhs')"> JHS </a></li>
+        </ul>
+    </nav>
+
+    <article id="content">
+
+        <img src="pogi.jpeg" width="300"><br>
+
+        <a href="https://m.facebook.com/jayson.rey.belsonda.2024/" target="_blank" rel="noopener">
+            <h1 class="name">Jayson Rey E. Belsonda</h1>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Mount_Pulag" target="_blank" rel="noopener">
+            <p>10 - Pulag</p>
+        </a>
+
+        <p>There's no dignity when desperation exist</p>
+
+    </article>
+
+</div>
+</section>
+
+<footer>
+    <p> © Fourth Year Students Batch 2025-2026</p>
+</footer>
+
+<script>
+const FB_LINK = "https://m.facebook.com/jayson.rey.belsonda.2024/";
+
+function setActiveTop(id) {
+    document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+}
+
+function setActiveSide(id) {
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+}
+
+function loadPage(page) {
+    const content = document.getElementById("content");
+
+    if (page === "home") {
+        content.innerHTML = `
+            <img src="pogi.jpeg" width="300"><br>
+
+            <a href="${FB_LINK}" target="_blank" rel="noopener">
+                <h1 class="name">Jayson Rey E. Belsonda</h1>
+            </a>
+
+            <a href="https://en.wikipedia.org/wiki/Mount_Pulag" target="_blank" rel="noopener">
+                <p>10 - Pulag</p>
+            </a>
+
+            <p>There's no dignity when desperation exist</p>
+        `;
+    }
+    else if (page === "q1") {
+        content.innerHTML = `
+            <h1>1st Quarter</h1><br>
+
+            <a href="schoolprofileq1.html">Click to open School Profile</a><br><br>
+            <a href="digiart.html">Click to open Digital Art</a><br><br>
+            <a href="border.html">Click to open CSS Border</a><br><br>
+            <a href="pt2.html">Click to open Performance Task 2</a><br><br>
+        `;
+    }
+    else if (page === "q2") {
+        content.innerHTML = `
+            <h1>2nd Quarter</h1><br>
+
+            <a href="activity 1.html">Click to open Image Map</a><br><br>
+            <a href="profile.html">Click to open e-portfolio</a><br><br>
+            <a href="act3earthquake.html">Click to open list</a><br><br>
+            <a href="act4table.html">Click to open table</a><br><br>
+        `;
+    }
+    else if (page === "about") {
+        content.innerHTML = `
+            <h1>Jayson Rey E. Belsonda</h1>
+
+            <h2>About 10-PULAG:</h2>
+            <p>
+                Mount Banahaw is an active volcano located between Laguna and Quezon in the Philippines.
+                It is known as a sacred mountain, often visited by pilgrims and nature lovers.
+                Many people believe that its waters and forests have spiritual and healing properties.
+            </p>
+
+            <h2>Facebook link:</h2>
+            <a href="${FB_LINK}" target="_blank" rel="noopener">
+                ${FB_LINK}
+            </a>
+        `;
+    }
+}
+
+function loadSidebar(section) {
+    const content = document.getElementById("content");
+
+    if (section === "home") {
+        content.innerHTML = `
+            <h1>School Profile</h1>
+            <hr>
+
+            <div id="mission">
+                <h2>Mission</h2>
+                <p>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation.</p>
+            </div>
+
+            <hr>
+
+            <div id="vision">
+                <h2>Vision</h2>
+                <p>To provide quality, equitable, culture-based, and complete basic education where: Students learn in a child-friendly, gender-sensitive, safe and motivating environment.</p>
+            </div>
+
+            <hr>
+
+            <div id="core-values">
+                <h2>Core Values</h2>
+                <p>Maka-Diyos</p>
+                <p>Maka-tao</p>
+                <p>Makakalikasan</p>
+                <p>Makabansa</p>
+            </div>
+        `;
+    }
+    else if (section === "shs") {
+        content.innerHTML = `
+            <h1>SHS</h1>
+            <hr>
+            <p>Senior High School</p>
+            <p>Grades 11-12</p>
+            <p>Tracks/Strands and other SHS information can be placed here.</p>
+        `;
+    }
+    else if (section === "jhs") {
+        content.innerHTML = `
+            <h1>JHS</h1>
+            <hr>
+            <p>Junior High School</p>
+            <p>Grades 7-10</p>
+            <p>Subjects, sections, and other JHS information can be placed here.</p>
+        `;
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    loadPage('home');
+    setActiveTop('nav-home');
+});
+</script>
+
+</body>
+</html>
